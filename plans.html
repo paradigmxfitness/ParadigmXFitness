@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plans - ParadigmX Fitness</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body { margin:0; font-family:'Inter',sans-serif; background:#000; color:#fff; }
+    .container { max-width:800px; margin:auto; padding:20px; }
+
+    input, select {
+      width:100%;
+      padding:12px;
+      margin:10px 0;
+      border-radius:6px;
+      border:none;
+    }
+
+    .btn {
+      display:block;
+      width:100%;
+      padding:14px;
+      background:#ff1a1a;
+      color:#fff;
+      border:none;
+      border-radius:6px;
+      font-weight:600;
+      cursor:pointer;
+      margin-top:20px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Enter Your Details</h1>
+
+  <form id="orderForm">
+
+    <input type="text" name="name" placeholder="Full Name" required>
+    <input type="email" name="email" placeholder="Email Address" required>
+    <input type="date" name="birthdate" required>
+    <input type="text" name="height" placeholder="Height (e.g. 5'10)" required>
+    <input type="text" name="weight" placeholder="Weight (kg)" required>
+    <input type="text" name="workout_time" placeholder="Preferred Workout Time" required>
+
+    <select name="plan" id="planSelect" required>
+      <option value="">Select Plan</option>
+      <option value="beginner">Beginner - £9.99</option>
+      <option value="intermediate">Intermediate - £19.99</option>
+      <option value="advanced">Advanced - £29.99</option>
+    </select>
+
+    <button type="submit" class="btn">Continue to Payment</button>
+
+  </form>
+</div>
+
+<script>
+document.getElementById("orderForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const plan = document.getElementById("planSelect").value;
+
+  // 🔥 YOUR STRIPE LINKS
+  const links = {
+    beginner: "https://buy.stripe.com/test_fZubJ1dFL1KK9K21L5dZ600",
+    intermediate: "https://buy.stripe.com/test_8x2bJ1eJP4WW8FY61ldZ601",
+    advanced: "https://buy.stripe.com/test_7sY4gzeJPahg9K275pdZ602"
+  };
+
+  if (!plan) {
+    alert("Please select a plan");
+    return;
+  }
+
+  // 🔥 SEND DATA TO EMAIL (FormSubmit)
+  fetch("https://formsubmit.co/ajax/paradigmxfitness@gmail.com", {
+    method: "POST",
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: this.name.value,
+      email: this.email.value,
+      birthdate: this.birthdate.value,
+      height: this.height.value,
+      weight: this.weight.value,
+      workout_time: this.workout_time.value,
+      plan: plan
+    })
+  });
+
+  // 🔥 REDIRECT TO STRIPE
+  window.location.href = links[plan];
+});
+</script>
+
+</body>
+</html>
